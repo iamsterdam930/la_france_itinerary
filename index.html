@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>France Travel Guide 4.0 - 极致法国自由行手册</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind Configuration for customized themes -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            frenchBlue: '#0F2042',
+            frenchRed: '#E11D48',
+            goldPremium: '#D97706',
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Leaflet Map CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* Premium custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+        font-size: 12px;
+      }
+      .no-print, nav, #ai-assistant, #map, .btn-action, .tab-btn, #mobile-nav {
+        display: none !important;
+      }
+      .print-page-break {
+        page-break-before: always;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #e2e8f0 !important;
+        margin-bottom: 20px !important;
+        page-break-inside: avoid;
+      }
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      details {
+        display: block !important;
+      }
+      details summary {
+        pointer-events: none;
+      }
+      details[open] {
+        display: block !important;
+      }
+    }
+
+    /* Pulse effect for glowing spots */
+    .pulse-glow {
+      box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen pb-16 md:pb-0">
+
+  <!-- TOP HERO BRANDING (No Print) -->
+  <header class="bg-gradient-to-r from-slate-900 via-frenchBlue to-blue-950 text-white shadow-lg no-print">
+    <div class="max-w-7xl mx-auto px-4 py-8 md:py-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="inline-block w-4 h-6 bg-blue-600 rounded-sm"></span>
+          <span class="inline-block w-4 h-6 bg-white rounded-sm"></span>
+          <span class="inline-block w-4 h-6 bg-red-600 rounded-sm"></span>
+          <span class="text-xs font-bold tracking-wider uppercase ml-1 opacity-90 bg-white/10 px-2 py-0.5 rounded">High Fidelity Manual v4.0</span>
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight">法国初访计划手册</h1>
+        <p class="text-blue-200 mt-2 text-sm md:text-base flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span><i class="fa-solid fa-calendar-days mr-1.5"></i>2026.09.25 - 2026.10.06</span>
+          <span>•</span>
+          <span><i class="fa-solid fa-route mr-1.5"></i>巴黎 · 普罗旺斯 · 马赛 · 蔚蓝海岸</span>
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="window.print()" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-4 py-2 rounded-lg transition-all text-sm font-semibold flex items-center gap-2">
+          <i class="fa-solid fa-print"></i> 打印离线手册 (PDF)
+        </button>
+        <button onclick="toggleTheme()" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white p-2 rounded-lg transition-all text-sm font-semibold hidden md:block">
+          <i id="theme-icon" class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- APP LAYOUT WRAPPER -->
+  <div class="max-w-7xl mx-auto px-4 py-6 md:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    
+    <!-- LEFT SIDEBAR / TAB NAVIGATION (Stick on large screens, No Print) -->
+    <aside class="lg:col-span-3 space-y-6 no-print">
+      <!-- Fast Navigation Menu Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 sticky top-6">
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 px-2">功能导航</h3>
+        <nav class="space-y-1" id="desktop-nav">
+          <button onclick="switchTab('dashboard')" id="nav-dashboard" class="tab-btn w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all font-medium text-blue-600 bg-blue-50/80">
+            <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+            <span>行程总览 & 工具</span>
+          </button>
+          <button onclick="switchTab('itinerary')" id="nav-itinerary" class="tab-btn w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all font-medium text-slate-600 hover:bg-slate-50">
+            <i class="fa-solid fa-calendar-check w-5 text-center"></i>
+            <span>每日日程 (12天)</span>
+          </button>
+          <button onclick="switchTab('spotlights')" id="nav-spotlights" class="tab-btn w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all font-medium text-slate-600 hover:bg-slate-50">
+            <i class="fa-solid fa-compass w-5 text-center"></i>
+            <span>区域专题指南</span>
+          </button>
+          <button onclick="switchTab('transit')" id="nav-transit" class="tab-btn w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all font-medium text-slate-600 hover:bg-slate-50">
+            <i class="fa-solid fa-train-subway w-5 text-center"></i>
+            <span>大交通与住宿分析</span>
+          </button>
+        </nav>
+
+        <!-- Progress Tracker widget -->
+        <div class="mt-6 pt-6 border-t border-slate-100">
+          <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 px-2">手册学习与打卡进度</h4>
+          <div class="px-2">
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+              <span>已读/完成模块</span>
+              <span id="progress-percent">0%</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2">
+              <div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weather Quick Info Card -->
+        <div class="mt-6 pt-6 border-t border-slate-100 text-xs text-slate-500 space-y-2 px-2">
+          <div class="font-bold text-slate-700 flex items-center gap-1.5">
+            <i class="fa-solid fa-cloud-sun text-yellow-500"></i> 出行气象贴士 (9~10月)
+          </div>
+          <p>
+            <b>巴黎:</b> 11°C~18°C 阴雨多雾，建议风衣+折叠伞。<br>
+            <b>南法:</b> 15°C~23°C 日照充足，早晚温差大，备针织衫与墨镜。
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN DISPLAY AREA (9 Cols) -->
+    <main class="lg:col-span-9 space-y-8">
+      
+      <!-- ================= TAB: DASHBOARD ================= -->
+      <section id="tab-dashboard" class="tab-content space-y-8">
+        
+        <!-- Interactive Map Block -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 overflow-hidden">
+          <div class="flex justify-between items-center mb-4">
+            <div>
+              <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-map-location-dot text-blue-600"></i> 法国大行程足迹
+              </h2>
+              <p class="text-xs md:text-sm text-slate-500">点击地图上的标记点或下方按钮定位当前路线</p>
+            </div>
+            <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fa-solid fa-circle-check mr-1"></i>Map Loaded</span>
+          </div>
+          
+          <!-- Leaflet Map Element -->
+          <div id="map" class="w-full h-96 md:h-[420px] rounded-xl border border-slate-200 z-10 no-print"></div>
+
+          <!-- Interactive Fast Locations Navigation -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-4 no-print">
+            <button onclick="focusMap([48.8566, 2.3522], 12, 'paris')" class="px-3 py-2 bg-slate-50 hover:bg-blue-50 text-slate-700 text-xs rounded-lg border border-slate-200 font-medium transition-all flex items-center justify-center gap-1">
+              🗼 巴黎 (Paris)
+            </button>
+            <button onclick="focusMap([43.9493, 4.8055], 13, 'avignon')" class="px-3 py-2 bg-slate-50 hover:bg-blue-50 text-slate-700 text-xs rounded-lg border border-slate-200 font-medium transition-all flex items-center justify-center gap-1">
+              🏰 阿维尼翁 (Avignon)
+            </button>
+            <button onclick="focusMap([43.2965, 5.3698], 13, 'marseille')" class="px-3 py-2 bg-slate-50 hover:bg-blue-50 text-slate-700 text-xs rounded-lg border border-slate-200 font-medium transition-all flex items-center justify-center gap-1">
+              ⚓ 马赛 (Marseille)
+            </button>
+            <button onclick="focusMap([43.7102, 7.2620], 12, 'nice')" class="px-3 py-2 bg-slate-50 hover:bg-blue-50 text-slate-700 text-xs rounded-lg border border-slate-200 font-medium transition-all flex items-center justify-center gap-1">
+              🏖️ 尼斯 (Nice)
+            </button>
+            <button onclick="resetMapView()" class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs rounded-lg font-medium transition-all flex items-center justify-center gap-1 col-span-2 sm:col-span-1">
+              <i class="fa-solid fa-expand"></i> 全境航线
+            </button>
+          </div>
+        </div>
+
+        <!-- Budget Planner Calculator -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+          <div class="flex justify-between items-center mb-6">
+            <div>
+              <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-calculator text-blue-600"></i> 动态预算分析器
+              </h2>
+              <p class="text-xs md:text-sm text-slate-500">可实时调整各项花费，计算器会自动为您更新总开销及平均成本</p>
+            </div>
+            <button onclick="resetBudget()" class="text-xs text-blue-600 hover:underline font-semibold"><i class="fa-solid fa-rotate-left mr-1"></i>恢复默认</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="space-y-4 md:col-span-2">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1 flex justify-between">
+                  <span>✈️ 往返机票 (双人, CNY)</span>
+                  <span class="text-blue-600 font-bold" id="val-flight">¥12,000</span>
+                </label>
+                <input type="range" id="input-flight" min="6000" max="25000" step="500" value="12000" oninput="calculateBudget()" class="w-full accent-blue-600">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1 flex justify-between">
+                  <span>🏨 住宿开销 (11晚, EUR)</span>
+                  <span class="text-blue-600 font-bold" id="val-hotel">€1,500</span>
+                </label>
+                <input type="range" id="input-hotel" min="800" max="3000" step="50" value="1500" oninput="calculateBudget()" class="w-full accent-blue-600">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1 flex justify-between">
+                  <span>🚄 境内火车 & 地铁 (EUR)</span>
+                  <span class="text-blue-600 font-bold" id="val-train">€350</span>
+                </label>
+                <input type="range" id="input-train" min="200" max="800" step="10" value="350" oninput="calculateBudget()" class="w-full accent-blue-600">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1 flex justify-between">
+                  <span>🍽️ 餐饮与甜点巡礼 (每日/人, EUR)</span>
+                  <span class="text-blue-600 font-bold" id="val-food">€80</span>
+                </label>
+                <input type="range" id="input-food" min="40" max="250" step="5" value="80" oninput="calculateBudget()" class="w-full accent-blue-600">
+              </div>
+            </div>
+
+            <!-- Calculated results -->
+            <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/60 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-1">折算总额 (双人预算估算值)</span>
+                <div class="text-3xl font-extrabold text-slate-900 tracking-tight" id="total-budget-cny">¥0.00</div>
+                <div class="text-xs text-slate-500 mt-1" id="total-budget-eur">折合约 €0</div>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-slate-200 text-xs text-slate-600 space-y-1.5">
+                <div class="flex justify-between">
+                  <span>平均每日花费：</span>
+                  <strong id="avg-daily">¥0</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span>当前汇率参考：</span>
+                  <span>1 EUR ≈ 7.85 CNY</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gemini AI Smart Assistant -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 no-print">
+          <div class="flex justify-between items-center mb-4">
+            <div>
+              <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-robot text-purple-600"></i> Gemini 智能旅行向导
+              </h2>
+              <p class="text-xs md:text-sm text-slate-500">内置法兰西本地知识库。向我提问行程、法语问路、巴黎安全区划分或米其林餐厅推荐吧！</p>
+            </div>
+            <span class="px-2 py-1 bg-purple-50 text-purple-700 text-xs font-bold rounded-lg"><i class="fa-solid fa-bolt mr-1"></i>Gemini 2.5 Flash</span>
+          </div>
+
+          <!-- Chat messages area -->
+          <div id="chat-box" class="h-48 overflow-y-auto bg-slate-50 rounded-xl p-4 border border-slate-200/50 space-y-3 mb-4 text-sm">
+            <div class="flex gap-2">
+              <span class="text-lg">🤖</span>
+              <div class="bg-white px-3 py-2 rounded-lg shadow-xs max-w-[85%] border border-slate-100">
+                Bonjour! 我是您的法国旅行AI管家。您可以随时向我求助，例如：<br>
+                <span class="text-blue-600 font-medium cursor-pointer hover:underline block mt-1" onclick="useSuggestedQuery(this.innerText)">“帮我写一份在法国餐厅点单时的礼貌法语对话”</span>
+                <span class="text-blue-600 font-medium cursor-pointer hover:underline block mt-1" onclick="useSuggestedQuery(this.innerText)">“从阿维尼翁到马赛的TER火车上怎么保管行李？”</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input area -->
+          <div class="flex gap-2">
+            <input type="text" id="chat-input" placeholder="输入您想咨询的法国旅行问题..." class="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button onclick="askGemini()" id="send-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+              <span>发送</span> <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Packing & Setup Checklist -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+          <h2 class="text-xl md:text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-suitcase-rolling text-blue-600"></i> 行前准备与打包指南
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+              <h4 class="font-bold text-slate-700 mb-2 border-b pb-1 flex items-center gap-1.5">
+                <i class="fa-solid fa-passport text-blue-600"></i> 证件与数字化
+              </h4>
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-doc-1" onclick="trackGlobalProgress()" class="rounded border-slate-300 accent-blue-600 w-4 h-4">
+                  <label for="chk-doc-1" class="text-slate-600">护照、申根签证及复印件</label>
+                </li>
+                <li class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-doc-2" onclick="trackGlobalProgress()" class="rounded border-slate-300 accent-blue-600 w-4 h-4">
+                  <label for="chk-doc-2" class="text-slate-600">往返机票、酒店确认单打印版</label>
+                </li>
+                <li class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-doc-3" onclick="trackGlobalProgress()" class="rounded border-slate-300 accent-blue-600 w-4 h-4">
+                  <label for="chk-doc-3" class="text-slate-600">巴黎博物馆通票 (Museum Pass)</label>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-700 mb-2 border-b pb-1 flex items-center gap-1.5">
+                <i class="fa-solid fa-mobile-screen text-blue-600"></i> 移动端 APPs
+              </h4>
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-app-1" onclick="trackGlobalProgress()" class="rounded border-slate-300 accent-blue-600 w-4 h-4">
+                  <label for="chk-app-1" class="text-slate-600"><b>SNCF Connect</b> (购买购买火车票)</label>
+                </li>
+                <li class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-app-2" onclick="trackGlobalProgress()" class="rounded border-slate-300 accent-blue-600 w-4 h-4">
+                  <label for="chk-app-2" class="text-slate-600"><b>Bonjour RATP</b> (巴黎地铁规划)</label>
+                </li>
+                <li class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-app-3" onclick="trackGlobalProgress()" class="rounded border-slate-300 accent-blue-600 w-4 h-4">
+                  <label for="chk-app-3" class="text-slate-600"><b>Air France App</b> (航司值机)</label>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-700 mb-2 border-b pb-1 flex items-center gap-1.5">
+                <i class="fa-solid fa-plug text-blue-600"></i> 随行电器与网络
+              </h4>
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-ele-1" onclick="trackGlobalProgress()" class="rounded border-slate-300 accent-blue-600 w-4 h-4">
+                  <label for="chk-ele-1" class="text-slate-600">德标转接插头 (两圆头)</label>
+                </li>
+                <li class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-ele-2" onclick="trackGlobalProgress()" class="rounded border-slate-300 accent-blue-600 w-4 h-4">
+                  <label for="chk-ele-2" class="text-slate-600">法国当地 eSIM / 电话卡</label>
+                </li>
+                <li class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-ele-3" onclick="trackGlobalProgress()" class="rounded border-slate-300 accent-blue-600 w-4 h-4">
+                  <label for="chk-ele-3" class="text-slate-600">便携充电宝 (民航规范内)</label>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= TAB: ITINERARY ================= -->
+      <section id="tab-itinerary" class="tab-content hidden space-y-6">
+        
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+            <div>
+              <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-calendar-day text-blue-600"></i> 小时级每日行前计划书
+              </h2>
+              <p class="text-xs md:text-sm text-slate-500">点击日期展开详细小时分解，可勾选进度打卡</p>
+            </div>
+            <!-- Toggle All Buttons -->
+            <div class="flex gap-2">
+              <button onclick="toggleAllDetails(true)" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg font-semibold transition-all">
+                全部展开
+              </button>
+              <button onclick="toggleAllDetails(false)" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg font-semibold transition-all">
+                全部收起
+              </button>
+            </div>
+          </div>
+
+          <!-- Chronology List of 12 days -->
+          <div class="space-y-4" id="daily-itinerary-container">
+            <!-- Day 1 -->
+            <details class="group border border-slate-200 rounded-xl p-4 transition-all" id="day-1" open>
+              <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-base md:text-lg text-slate-800">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="day-1-checkbox" onclick="event.stopPropagation(); trackGlobalProgress();" class="rounded accent-blue-600 w-5 h-5">
+                  <span class="bg-blue-600 text-white text-xs px-2.5 py-1 rounded-md">D1 · 9月25日</span>
+                  <span class="text-slate-900 font-extrabold">北京 → 巴黎抵达</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-slate-400 group-open:hidden">点击查看详情 <i class="fa-solid fa-chevron-down ml-1"></i></span>
+                  <span class="text-xs text-slate-400 hidden group-open:inline">收起 <i class="fa-solid fa-chevron-up ml-1"></i></span>
+                </div>
+              </summary>
+              <div class="mt-4 pl-8 border-l-2 border-dashed border-blue-200 space-y-4 text-sm text-slate-600">
+                <p class="text-slate-500 mb-2"><b>今日主题：</b>横跨大陆，初见塞纳河岸日落之美。</p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div class="col-span-3 space-y-3">
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">02:30</span>
+                      <div>
+                        <strong>北京首都国际机场 T2 出发</strong>
+                        <p class="text-xs text-slate-500">搭乘法国航空 AF201 直飞巴黎戴高乐机场 (CDG)</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">08:30</span>
+                      <div>
+                        <strong>抵达巴黎 CDG 机场 T2E</strong>
+                        <p class="text-xs text-slate-500">通关、领取行李。购买 RER B 线火车票前往市区（建议使用售票机）</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">10:30</span>
+                      <div>
+                        <strong>酒店办理入住与寄存行李</strong>
+                        <p class="text-xs text-slate-500">巴黎公寓：Citadines Saint-Germain-des-Prés (塞纳河左岸)</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">12:30</span>
+                      <div>
+                        <strong>午餐：Le Relais de l'Entrecôte 经典牛排馆</strong>
+                        <p class="text-xs text-slate-500">体验巴黎超人气浇汁牛排，无需预约，需排队。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">15:00</span>
+                      <div>
+                        <strong>巴黎圣母院外围 & 塞纳河畔步行</strong>
+                        <p class="text-xs text-slate-500">打卡复建后的巴黎圣母院，漫步莎士比亚书店与塞纳河旧书摊。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">17:30</span>
+                      <div>
+                        <strong>法式甜品品鉴：Pierre Hermé Bonaparte 店</strong>
+                        <p class="text-xs text-slate-500">必吃：Ispahan（伊斯法罕）玫瑰覆盆子荔枝马卡龙。</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-blue-50/50 p-4 rounded-xl space-y-2 border border-blue-100">
+                    <h5 class="font-bold text-blue-900 text-xs uppercase tracking-wider">💡 实用信息</h5>
+                    <p class="text-xs"><b>大交通：</b>AF201 航班 + RER B 轨交</p>
+                    <p class="text-xs"><b>地铁站：</b>Pont Neuf / Saint-Michel</p>
+                    <p class="text-xs"><b>预算参考：</b>RER B 票 €11.80/人，牛排馆餐费 €30/人</p>
+                    <button onclick="focusMap([48.8546, 2.3411], 15)" class="w-full mt-2 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold"><i class="fa-solid fa-crosshairs mr-1"></i>定位地图</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Day 2 -->
+            <details class="group border border-slate-200 rounded-xl p-4 transition-all" id="day-2">
+              <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-base md:text-lg text-slate-800">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="day-2-checkbox" onclick="event.stopPropagation(); trackGlobalProgress();" class="rounded accent-blue-600 w-5 h-5">
+                  <span class="bg-blue-600 text-white text-xs px-2.5 py-1 rounded-md">D2 · 9月26日</span>
+                  <span class="text-slate-900 font-extrabold">巴黎艺术殿堂</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-slate-400 group-open:hidden">点击查看详情 <i class="fa-solid fa-chevron-down ml-1"></i></span>
+                  <span class="text-xs text-slate-400 hidden group-open:inline">收起 <i class="fa-solid fa-chevron-up ml-1"></i></span>
+                </div>
+              </summary>
+              <div class="mt-4 pl-8 border-l-2 border-dashed border-blue-200 space-y-4 text-sm text-slate-600">
+                <p class="text-slate-500 mb-2"><b>今日主题：</b>卢浮宫古典之珍与香榭丽舍大道的时尚盛宴。</p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div class="col-span-3 space-y-3">
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">09:00</span>
+                      <div>
+                        <strong>卢浮宫 (Musée du Louvre) 深度游</strong>
+                        <p class="text-xs text-slate-500">必须提前官网预订时段！主攻三大女神：蒙娜丽莎、胜利女神、断臂维纳斯。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">13:30</span>
+                      <div>
+                        <strong>午餐：Angelina 杜乐丽花园总店</strong>
+                        <p class="text-xs text-slate-500">享用百年经典栗子蛋糕 (Mont Blanc) 与超浓郁热巧克力。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">15:00</span>
+                      <div>
+                        <strong>协和广场 → 香榭丽舍大道 → 凯旋门</strong>
+                        <p class="text-xs text-slate-500">一路步行丈量巴黎最负盛名的城市中轴线。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">19:30</span>
+                      <div>
+                        <strong>夏乐宫 (Trocadéro) 观赏埃菲尔铁塔亮灯整点闪烁</strong>
+                        <p class="text-xs text-slate-500">绝佳摄影机位，捕捉星光漫天下的铁塔魅影。</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-blue-50/50 p-4 rounded-xl space-y-2 border border-blue-100">
+                    <h5 class="font-bold text-blue-900 text-xs uppercase tracking-wider">💡 实用信息</h5>
+                    <p class="text-xs"><b>卢浮宫预订：</b><a href="https://www.ticketlouvre.fr" target="_blank" class="text-blue-600 hover:underline">官网链接 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a></p>
+                    <p class="text-xs"><b>地铁：</b>1号线 / 7号线 Palais Royal</p>
+                    <button onclick="focusMap([48.8606, 2.3376], 15)" class="w-full mt-2 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold"><i class="fa-solid fa-crosshairs mr-1"></i>定位地图</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Day 3 -->
+            <details class="group border border-slate-200 rounded-xl p-4 transition-all" id="day-3">
+              <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-base md:text-lg text-slate-800">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="day-3-checkbox" onclick="event.stopPropagation(); trackGlobalProgress();" class="rounded accent-blue-600 w-5 h-5">
+                  <span class="bg-blue-600 text-white text-xs px-2.5 py-1 rounded-md">D3 · 9月27日</span>
+                  <span class="text-slate-900 font-extrabold">蒙马特高地与玛黑区</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-slate-400 group-open:hidden">点击查看详情 <i class="fa-solid fa-chevron-down ml-1"></i></span>
+                  <span class="text-xs text-slate-400 hidden group-open:inline">收起 <i class="fa-solid fa-chevron-up ml-1"></i></span>
+                </div>
+              </summary>
+              <div class="mt-4 pl-8 border-l-2 border-dashed border-blue-200 space-y-4 text-sm text-slate-600">
+                <p class="text-slate-500 mb-2"><b>今日主题：</b>摄影爱好者的圣殿，走过巴黎最文艺与最潮流的街区。</p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div class="col-span-3 space-y-3">
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">09:30</span>
+                      <div>
+                        <strong>圣心大教堂 & 蒙马特爱墙</strong>
+                        <p class="text-xs text-slate-500">攀登蒙马特山顶俯瞰巴黎全景，在浪漫的爱墙前留影。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">13:00</span>
+                      <div>
+                        <strong>午餐：玛黑区 L'As du Fallafel 犹太卷饼</strong>
+                        <p class="text-xs text-slate-500">巴黎最红火的街头小吃，极力推荐。配上经典自制鹰嘴豆泥。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">14:30</span>
+                      <div>
+                        <strong>玛黑区精品店与古着店探索</strong>
+                        <p class="text-xs text-slate-500">打卡蓬皮杜艺术中心外围，步行探索巴黎历史与时尚交汇地。</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-blue-50/50 p-4 rounded-xl space-y-2 border border-blue-100">
+                    <h5 class="font-bold text-blue-900 text-xs uppercase tracking-wider">💡 实用信息</h5>
+                    <p class="text-xs"><b>治安警示：</b>蒙马特台阶处防范“红绳党”与兜售小贩。</p>
+                    <p class="text-xs"><b>甜点地标：</b>玛黑区有 L'Éclair de Génie 闪电泡芙。</p>
+                    <button onclick="focusMap([48.8867, 2.3431], 15)" class="w-full mt-2 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold"><i class="fa-solid fa-crosshairs mr-1"></i>定位地图</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Day 4 -->
+            <details class="group border border-slate-200 rounded-xl p-4 transition-all" id="day-4">
+              <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-base md:text-lg text-slate-800">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="day-4-checkbox" onclick="event.stopPropagation(); trackGlobalProgress();" class="rounded accent-blue-600 w-5 h-5">
+                  <span class="bg-blue-600 text-white text-xs px-2.5 py-1 rounded-md">D4 · 9月28日</span>
+                  <span class="text-slate-900 font-extrabold">皇家凡尔赛宫</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-slate-400 group-open:hidden">点击查看详情 <i class="fa-solid fa-chevron-down ml-1"></i></span>
+                  <span class="text-xs text-slate-400 hidden group-open:inline">收起 <i class="fa-solid fa-chevron-up ml-1"></i></span>
+                </div>
+              </summary>
+              <div class="mt-4 pl-8 border-l-2 border-dashed border-blue-200 space-y-4 text-sm text-slate-600">
+                <p class="text-slate-500 mb-2"><b>今日主题：</b>全天凡尔赛行，领略法兰西帝皇的极致奢华。</p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div class="col-span-3 space-y-3">
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">08:15</span>
+                      <div>
+                        <strong>搭乘 RER C 线前往凡尔赛宫</strong>
+                        <p class="text-xs text-slate-500">在巴黎市区搭乘 RER C 直达 Versailles Château Rive Gauche 站。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">09:15</span>
+                      <div>
+                        <strong>凡尔赛主殿 (Château de Versailles)</strong>
+                        <p class="text-xs text-slate-500">首奔镜厅 (Galerie des Glaces) 避开客流高峰，随后游览国王套房与战争画廊。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">13:30</span>
+                      <div>
+                        <strong>凡尔赛超大御花园与小特里亚农宫</strong>
+                        <p class="text-xs text-slate-500">园内极大，建议租用高尔夫球车或坐小火车漫步玛丽王后农庄。</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-blue-50/50 p-4 rounded-xl space-y-2 border border-blue-100">
+                    <h5 class="font-bold text-blue-900 text-xs uppercase tracking-wider">💡 实用信息</h5>
+                    <p class="text-xs"><b>官网预约：</b><a href="https://www.chateauversailles.fr" target="_blank" class="text-blue-600 hover:underline">凡尔赛官网 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a></p>
+                    <p class="text-xs"><b>注意：</b>周一凡尔赛宫闭馆。记得穿平底好走的运动鞋！</p>
+                    <button onclick="focusMap([48.8049, 2.1204], 14)" class="w-full mt-2 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold"><i class="fa-solid fa-crosshairs mr-1"></i>定位地图</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Day 5 -->
+            <details class="group border border-slate-200 rounded-xl p-4 transition-all" id="day-5">
+              <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-base md:text-lg text-slate-800">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="day-5-checkbox" onclick="event.stopPropagation(); trackGlobalProgress();" class="rounded accent-blue-600 w-5 h-5">
+                  <span class="bg-blue-600 text-white text-xs px-2.5 py-1 rounded-md">D5 · 9月29日</span>
+                  <span class="text-slate-900 font-extrabold">巴黎 → 阿维尼翁 (TGV)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-slate-400 group-open:hidden">点击查看详情 <i class="fa-solid fa-chevron-down ml-1"></i></span>
+                  <span class="text-xs text-slate-400 hidden group-open:inline">收起 <i class="fa-solid fa-chevron-up ml-1"></i></span>
+                </div>
+              </summary>
+              <div class="mt-4 pl-8 border-l-2 border-dashed border-blue-200 space-y-4 text-sm text-slate-600">
+                <p class="text-slate-500 mb-2"><b>今日主题：</b>暂别巴黎，搭乘法国“子弹头”TGV直奔普罗旺斯古城。</p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div class="col-span-3 space-y-3">
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">08:00</span>
+                      <div>
+                        <strong>巴黎里昂火车站 (Gare de Lyon) 候车</strong>
+                        <p class="text-xs text-slate-500">TGV 6115（示例）：巴黎直达 Avignon TGV 站（车程约2小时40分钟）。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">11:30</span>
+                      <div>
+                        <strong>换乘连接线火车进入城中心 (Avignon Centre)</strong>
+                        <p class="text-xs text-slate-500">入住 Apart'Hotel Sainte-Marthe（自带开放厨房，方便下厨）。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">14:00</span>
+                      <div>
+                        <strong>教皇宫 (Palais des Papes) & 阿维尼翁断桥</strong>
+                        <p class="text-xs text-slate-500">游览雄伟的哥特式中世纪教皇宫殿，漫步罗讷河畔聆听断桥古谣。</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-blue-50/50 p-4 rounded-xl space-y-2 border border-blue-100">
+                    <h5 class="font-bold text-blue-900 text-xs uppercase tracking-wider">💡 实用信息</h5>
+                    <p class="text-xs"><b>TGV车票：</b>必须在手机 App "SNCF Connect" 提前1-2个月预购早鸟票。</p>
+                    <p class="text-xs"><b>周边超市：</b>酒店附近步行5分钟即有 Carrefour City 方便采购食材。</p>
+                    <button onclick="focusMap([43.9493, 4.8055], 14)" class="w-full mt-2 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold"><i class="fa-solid fa-crosshairs mr-1"></i>定位地图</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Day 6 -->
+            <details class="group border border-slate-200 rounded-xl p-4 transition-all" id="day-6">
+              <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-base md:text-lg text-slate-800">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="day-6-checkbox" onclick="event.stopPropagation(); trackGlobalProgress();" class="rounded accent-blue-600 w-5 h-5">
+                  <span class="bg-blue-600 text-white text-xs px-2.5 py-1 rounded-md">D6 · 9月30日</span>
+                  <span class="text-slate-900 font-extrabold">阿维尼翁 → 马赛</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-slate-400 group-open:hidden">点击查看详情 <i class="fa-solid fa-chevron-down ml-1"></i></span>
+                  <span class="text-xs text-slate-400 hidden group-open:inline">收起 <i class="fa-solid fa-chevron-up ml-1"></i></span>
+                </div>
+              </summary>
+              <div class="mt-4 pl-8 border-l-2 border-dashed border-blue-200 space-y-4 text-sm text-slate-600">
+                <p class="text-slate-500 mb-2"><b>今日主题：</b>南下蔚蓝地中海门户，探访港口城市马赛的历史脉络。</p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div class="col-span-3 space-y-3">
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">09:30</span>
+                      <div>
+                        <strong>搭乘 TER 火车前往马赛 (Marseille St-Charles)</strong>
+                        <p class="text-xs text-slate-500">省际普速列车 TER，车程约1小时15分钟，车次频繁，即买即走。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">12:30</span>
+                      <div>
+                        <strong>马赛老港 (Vieux-Port) & 经典鱼汤</strong>
+                        <p class="text-xs text-slate-500">午餐在老港旁边的 Miramar 餐厅，享用最正宗的马赛鱼汤 (Bouillabaisse)。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">15:00</span>
+                      <div>
+                        <strong>欧洲和地中海文明博物馆 (MuCEM) & 篮子区 (Le Panier)</strong>
+                        <p class="text-xs text-slate-500">打卡MuCEM极富现代感的镂空建筑外立面，散步历史最悠久的网红篮子街区。</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-blue-50/50 p-4 rounded-xl space-y-2 border border-blue-100">
+                    <h5 class="font-bold text-blue-900 text-xs uppercase tracking-wider">💡 实用信息</h5>
+                    <p class="text-xs"><b>治安警示：</b>马赛治安较为复杂，尽量避免单独在 St-Charles 火车站北侧或夜间在偏僻小巷行走。</p>
+                    <button onclick="focusMap([43.2965, 5.3698], 14)" class="w-full mt-2 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold"><i class="fa-solid fa-crosshairs mr-1"></i>定位地图</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Day 7 -->
+            <details class="group border border-slate-200 rounded-xl p-4 transition-all" id="day-7">
+              <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-base md:text-lg text-slate-800">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="day-7-checkbox" onclick="event.stopPropagation(); trackGlobalProgress();" class="rounded accent-blue-600 w-5 h-5">
+                  <span class="bg-blue-600 text-white text-xs px-2.5 py-1 rounded-md">D7 · 10月1日</span>
+                  <span class="text-slate-900 font-extrabold">马赛峡湾大自然</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-slate-400 group-open:hidden">点击查看详情 <i class="fa-solid fa-chevron-down ml-1"></i></span>
+                  <span class="text-xs text-slate-400 hidden group-open:inline">收起 <i class="fa-solid fa-chevron-up ml-1"></i></span>
+                </div>
+              </summary>
+              <div class="mt-4 pl-8 border-l-2 border-dashed border-blue-200 space-y-4 text-sm text-slate-600">
+                <p class="text-slate-500 mb-2"><b>今日主题：</b>大自然鬼斧神工——卡朗格国家公园。</p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div class="col-span-3 space-y-3">
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">09:30</span>
+                      <div>
+                        <strong>马赛老港码头乘船 (Calanques Boat Cruise)</strong>
+                        <p class="text-xs text-slate-500">登上观光游船，游览蔚蓝地中海深处的白垩纪石灰岩峡湾。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">14:30</span>
+                      <div>
+                        <strong>守护圣母圣殿 (Notre-Dame de la Garde)</strong>
+                        <p class="text-xs text-slate-500">乘坐60路公交车直接登顶。这里是马赛制高点，黄金圣母守护着港湾。</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-blue-50/50 p-4 rounded-xl space-y-2 border border-blue-100">
+                    <h5 class="font-bold text-blue-900 text-xs uppercase tracking-wider">💡 实用信息</h5>
+                    <p class="text-xs"><b>游船预定：</b>老港口沿岸有多个售票亭。10月海风大，建议多备一件薄冲锋衣防寒挡浪。</p>
+                    <button onclick="focusMap([43.2140, 5.4385], 13)" class="w-full mt-2 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold"><i class="fa-solid fa-crosshairs mr-1"></i>定位地图</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Day 8 -->
+            <details class="group border border-slate-200 rounded-xl p-4 transition-all" id="day-8">
+              <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-base md:text-lg text-slate-800">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="day-8-checkbox" onclick="event.stopPropagation(); trackGlobalProgress();" class="rounded accent-blue-600 w-5 h-5">
+                  <span class="bg-blue-600 text-white text-xs px-2.5 py-1 rounded-md">D8 · 10月2日</span>
+                  <span class="text-slate-900 font-extrabold">马赛 → 尼斯 (海岸风景段)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-slate-400 group-open:hidden">点击查看详情 <i class="fa-solid fa-chevron-down ml-1"></i></span>
+                  <span class="text-xs text-slate-400 hidden group-open:inline">收起 <i class="fa-solid fa-chevron-up ml-1"></i></span>
+                </div>
+              </summary>
+              <div class="mt-4 pl-8 border-l-2 border-dashed border-blue-200 space-y-4 text-sm text-slate-600">
+                <p class="text-slate-500 mb-2"><b>今日主题：</b>穿越蓝色海岸的金色铁路线，拥抱尼斯的阳光海滩。</p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div class="col-span-3 space-y-3">
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">09:00</span>
+                      <div>
+                        <strong>登车：TER 慢车前往尼斯主站 (Nice Ville)</strong>
+                        <p class="text-xs text-slate-500">强烈推荐购买<b>右侧靠窗</b>座位。列车沿地中海岸线行驶，风景如画！车程约2.5小时。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">12:30</span>
+                      <div>
+                        <strong>入住 Citadines Promenade Nice 并享用午餐</strong>
+                        <p class="text-xs text-slate-500">公寓紧邻英国人散步大道与天使湾，周边有大型 Carrefour。先品尝当地经典沙拉 (Salade Niçoise)。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">15:00</span>
+                      <div>
+                        <strong>尼斯老城漫步 & 城堡山 (Colline du Château) 登顶</strong>
+                        <p class="text-xs text-slate-500">探寻莎勒亚集市。攀登城堡山顶，俯瞰完美月牙形的天使湾 (Baie des Anges)。</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-blue-50/50 p-4 rounded-xl space-y-2 border border-blue-100">
+                    <h5 class="font-bold text-blue-900 text-xs uppercase tracking-wider">💡 实用信息</h5>
+                    <p class="text-xs"><b>摄影推荐：</b>黄昏时刻在英国人散步大道的蓝色椅子上拍落日，光线极为柔和。</p>
+                    <button onclick="focusMap([43.7102, 7.2620], 14)" class="w-full mt-2 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold"><i class="fa-solid fa-crosshairs mr-1"></i>定位地图</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Day 9 -->
+            <details class="group border border-slate-200 rounded-xl p-4 transition-all" id="day-9">
+              <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-base md:text-lg text-slate-800">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="day-9-checkbox" onclick="event.stopPropagation(); trackGlobalProgress();" class="rounded accent-blue-600 w-5 h-5">
+                  <span class="bg-blue-600 text-white text-xs px-2.5 py-1 rounded-md">D9 · 10月3日</span>
+                  <span class="text-slate-900 font-extrabold">袖珍国摩纳哥一日游</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-slate-400 group-open:hidden">点击查看详情 <i class="fa-solid fa-chevron-down ml-1"></i></span>
+                  <span class="text-xs text-slate-400 hidden group-open:inline">收起 <i class="fa-solid fa-chevron-up ml-1"></i></span>
+                </div>
+              </summary>
+              <div class="mt-4 pl-8 border-l-2 border-dashed border-blue-200 space-y-4 text-sm text-slate-600">
+                <p class="text-slate-500 mb-2"><b>今日主题：</b>探访名流云集的蔚蓝海岸袖珍富庶之国摩纳哥。</p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div class="col-span-3 space-y-3">
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">09:00</span>
+                      <div>
+                        <strong>搭乘 TER 火车：尼斯 → 摩纳哥 (Monaco-Monte Carlo)</strong>
+                        <p class="text-xs text-slate-500">只需20分钟。火车站依山而建，气势宏大。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">10:30</span>
+                      <div>
+                        <strong>摩纳哥王宫 (Palais Princier) 换岗仪式</strong>
+                        <p class="text-xs text-slate-500">上午11:55准时举行。登王宫广场俯瞰拉孔达米讷豪华游艇港。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">14:30</span>
+                      <div>
+                        <strong>蒙特卡洛大赌场 & F1 发卡弯道步行</strong>
+                        <p class="text-xs text-slate-500">即使不玩，也可以在外围瞻仰这座精美绝伦的宫殿式赌场和超级豪车派对。</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-blue-50/50 p-4 rounded-xl space-y-2 border border-blue-100">
+                    <h5 class="font-bold text-blue-900 text-xs uppercase tracking-wider">💡 实用信息</h5>
+                    <p class="text-xs"><b>跨境网络：</b>摩纳哥不属于欧盟，请提前确认您的中国手机卡或法国 eSIM 套餐是否涵盖摩纳哥流量，防止高额扣费！</p>
+                    <button onclick="focusMap([43.7384, 7.4246], 14)" class="w-full mt-2 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold"><i class="fa-solid fa-crosshairs mr-1"></i>定位地图</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Day 10 -->
+            <details class="group border border-slate-200 rounded-xl p-4 transition-all" id="day-10">
+              <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-base md:text-lg text-slate-800">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="day-10-checkbox" onclick="event.stopPropagation(); trackGlobalProgress();" class="rounded accent-blue-600 w-5 h-5">
+                  <span class="bg-blue-600 text-white text-xs px-2.5 py-1 rounded-md">D10 · 10月4日</span>
+                  <span class="text-slate-900 font-extrabold">悬崖中世纪小镇埃兹 & 彩色芒通</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-slate-400 group-open:hidden">点击查看详情 <i class="fa-solid fa-chevron-down ml-1"></i></span>
+                  <span class="text-xs text-slate-400 hidden group-open:inline">收起 <i class="fa-solid fa-chevron-up ml-1"></i></span>
+                </div>
+              </summary>
+              <div class="mt-4 pl-8 border-l-2 border-dashed border-blue-200 space-y-4 text-sm text-slate-600">
+                <p class="text-slate-500 mb-2"><b>今日主题：</b>南法最美明信片：埃兹仙人掌植物园与柠檬之乡芒通。</p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div class="col-span-3 space-y-3">
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">09:00</span>
+                      <div>
+                        <strong>巴士 82 路前往 Eze Village 山城</strong>
+                        <p class="text-xs text-slate-500">直达山腰中世纪埃兹小镇，俯瞰地中海蔚蓝万顷。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">10:00</span>
+                      <div>
+                        <strong>埃兹异域植物园 (Jardin Exotique)</strong>
+                        <p class="text-xs text-slate-500">各种巨型多肉仙人掌与古典雕塑在悬崖边构成绝佳的南法大片质感。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">14:00</span>
+                      <div>
+                        <strong>搭乘 TER 列车前往芒通 (Menton)</strong>
+                        <p class="text-xs text-slate-500">漫步于法意边境，明亮温暖的黄色/橙色意式老城墙，享受浪漫海滩。</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-blue-50/50 p-4 rounded-xl space-y-2 border border-blue-100">
+                    <h5 class="font-bold text-blue-900 text-xs uppercase tracking-wider">💡 实用信息</h5>
+                    <p class="text-xs"><b>交通建议：</b>去埃兹建议乘坐大巴，回程可以从埃兹火车站坐 TER 列车直奔芒通。</p>
+                    <button onclick="focusMap([43.7274, 7.3615], 14)" class="w-full mt-2 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold"><i class="fa-solid fa-crosshairs mr-1"></i>定位地图</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Day 11 -->
+            <details class="group border border-slate-200 rounded-xl p-4 transition-all" id="day-11">
+              <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-base md:text-lg text-slate-800">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="day-11-checkbox" onclick="event.stopPropagation(); trackGlobalProgress();" class="rounded accent-blue-600 w-5 h-5">
+                  <span class="bg-blue-600 text-white text-xs px-2.5 py-1 rounded-md">D11 · 10月5日</span>
+                  <span class="text-slate-900 font-extrabold">尼斯 → 巴黎收尾</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-slate-400 group-open:hidden">点击查看详情 <i class="fa-solid fa-chevron-down ml-1"></i></span>
+                  <span class="text-xs text-slate-400 hidden group-open:inline">收起 <i class="fa-solid fa-chevron-up ml-1"></i></span>
+                </div>
+              </summary>
+              <div class="mt-4 pl-8 border-l-2 border-dashed border-blue-200 space-y-4 text-sm text-slate-600">
+                <p class="text-slate-500 mb-2"><b>今日主题：</b>重回巴黎，享受艺术殿堂收官与奢华伴手礼采购。</p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div class="col-span-3 space-y-3">
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">08:00</span>
+                      <div>
+                        <strong>尼斯 TGV 直达巴黎里昂火车站 (车车程约5.5小时)</strong>
+                        <p class="text-xs text-slate-500">长途 TGV 休息，回味蔚蓝海岸的海风。入住巴黎 Citadines 酒店。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">14:30</span>
+                      <div>
+                        <strong>奥赛博物馆 (Musée d'Orsay)</strong>
+                        <p class="text-xs text-slate-500">近距离膜拜凡高《星夜》、莫奈《睡莲》系列、雷诺阿《煎饼磨坊的舞会》等印象派惊世之作。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">17:30</span>
+                      <div>
+                        <strong>甜点朝圣：Cedric Grolet Opéra 歌剧院店</strong>
+                        <p class="text-xs text-slate-500">殿堂级大师著名的“拟真水果”甜品，视觉与味蕾的双重震撼。</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-blue-50/50 p-4 rounded-xl space-y-2 border border-blue-100">
+                    <h5 class="font-bold text-blue-900 text-xs uppercase tracking-wider">💡 实用信息</h5>
+                    <p class="text-xs"><b>奥赛门票：</b>建议使用巴黎博物馆通票 (Museum Pass)，或者官网提前预购免排队门票。</p>
+                    <button onclick="focusMap([48.8599, 2.3265], 15)" class="w-full mt-2 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold"><i class="fa-solid fa-crosshairs mr-1"></i>定位地图</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Day 12 -->
+            <details class="group border border-slate-200 rounded-xl p-4 transition-all" id="day-12">
+              <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-base md:text-lg text-slate-800">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="day-12-checkbox" onclick="event.stopPropagation(); trackGlobalProgress();" class="rounded accent-blue-600 w-5 h-5">
+                  <span class="bg-blue-600 text-white text-xs px-2.5 py-1 rounded-md">D12 · 10月6日</span>
+                  <span class="text-slate-900 font-extrabold">巴黎愉快返航</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-slate-400 group-open:hidden">点击查看详情 <i class="fa-solid fa-chevron-down ml-1"></i></span>
+                  <span class="text-xs text-slate-400 hidden group-open:inline">收起 <i class="fa-solid fa-chevron-up ml-1"></i></span>
+                </div>
+              </summary>
+              <div class="mt-4 pl-8 border-l-2 border-dashed border-blue-200 space-y-4 text-sm text-slate-600">
+                <p class="text-slate-500 mb-2"><b>今日主题：</b>收拾行囊，退税，乘机返回北京。</p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div class="col-span-3 space-y-3">
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">09:30</span>
+                      <div>
+                        <strong>Monoprix 超市/药妆店大采购</strong>
+                        <p class="text-xs text-slate-500">采买马赛香皂、法式黄油饼干、当地红酒、护肤药妆等作为伴手礼。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">14:00</span>
+                      <div>
+                        <strong>CDG 机场退税 (Tax Refund) 办理</strong>
+                        <p class="text-xs text-slate-500">前往机场 PABLO 自助终端，扫描退税单条形码，免去人工排队烦恼。</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-xs mt-0.5">18:00</span>
+                      <div>
+                        <strong>登机回国：AF202 直飞北京</strong>
+                        <p class="text-xs text-slate-500">完美收官！满载浪漫美好的法兰西回忆安享高空旅途。</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-blue-50/50 p-4 rounded-xl space-y-2 border border-blue-100">
+                    <h5 class="font-bold text-blue-900 text-xs uppercase tracking-wider">💡 实用信息</h5>
+                    <p class="text-xs"><b>退税重点：</b>请确保将退税商品完好封存（不要拆包装），随身携带以备海关抽查。</p>
+                    <p class="text-xs"><b>起飞前：</b>提前3小时抵达戴高乐机场。</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= TAB: SPOTLIGHTS ================= -->
+      <section id="tab-spotlights" class="tab-content hidden space-y-8">
+        
+        <!-- Paris Spotlight Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+          <div class="border-b pb-4 mb-4 flex justify-between items-center">
+            <div>
+              <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">SPOTLIGHT CHAPTER</span>
+              <h3 class="text-2xl font-black text-slate-900">🗼 巴黎深度漫游指南</h3>
+            </div>
+            <span class="bg-blue-50 text-blue-700 text-xs px-2.5 py-1 rounded font-bold">Paris Expert</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <div>
+              <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-subway text-blue-600"></i> 地铁搭乘攻略 (Bonjour RATP)
+              </h4>
+              <p class="text-slate-600 leading-relaxed">
+                巴黎地铁系统拥有百年历史，极其高效，但要注意防盗！推荐购买 <b>Navigo Easy</b> 储值卡并用手机加载套票（t+票），免除保管纸质小票的烦恼。
+                <br><strong class="text-blue-600">重点注意：</strong>10号线环境清幽，经过左岸核心学区；而4号线和12号线人流密集，须高度保管好背包。
+              </p>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-cake-candles text-red-500"></i> 法式殿堂甜点打卡地图
+              </h4>
+              <ul class="space-y-1.5 text-slate-600">
+                <li>• <b>Stohrer:</b> 位于 Rue Montorgueil，巴黎最古老甜品店。必点：Baba au Rhum (朗姆酒巴巴蛋糕)。</li>
+                <li>• <b>Pierre Hermé:</b> 马卡龙之王，特别是 Ispahan 与 榛子风味。</li>
+                <li>• <b>Cédric Grolet:</b> 视觉效果拉满的仿真水果造型（黄柠檬、红苹果等），需早起预约抢购。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Provence & Marseille Spotlight Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+          <div class="border-b pb-4 mb-4 flex justify-between items-center">
+            <div>
+              <span class="text-xs font-bold text-purple-600 uppercase tracking-widest">SPOTLIGHT CHAPTER</span>
+              <h3 class="text-2xl font-black text-slate-900">🍇 普罗旺斯与马赛港湾</h3>
+            </div>
+            <span class="bg-purple-50 text-purple-700 text-xs px-2.5 py-1 rounded font-bold">Provence & Sea</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <div>
+              <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-gavel text-amber-600"></i> 教皇古城阿维尼翁的韵味
+              </h4>
+              <p class="text-slate-600 leading-relaxed">
+                漫步在阿维尼翁，每一步都在与教皇时代的哥特艺术对话。虽然9、10月份已经过了夏季薰衣草的收割季节，但金秋时节在<b>老城集市 (Les Halles)</b> 采购普罗旺斯草香料和橄榄油是绝佳的本地体验。
+              </p>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-anchor text-cyan-600"></i> 马赛老港鱼汤与国家峡湾
+              </h4>
+              <p class="text-slate-600 leading-relaxed">
+                <b>马赛鱼汤 (Bouillabaisse)</b> 绝非普通的鱼汤，它包含五种深海鲜鱼，配合经典大蒜蛋黄酱 (Rouille) 和烤面包干。
+                <br><strong class="text-cyan-600">卡朗格峡湾：</strong>世界级的白垩纪徒步路线，如果不坐船，从 Sugiton 徒步前往观景台只需 1 小时，可以完美鸟瞰地中海的深蓝色玻璃海。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Côte d'Azur Spotlight Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+          <div class="border-b pb-4 mb-4 flex justify-between items-center">
+            <div>
+              <span class="text-xs font-bold text-teal-600 uppercase tracking-widest">SPOTLIGHT CHAPTER</span>
+              <h3 class="text-2xl font-black text-slate-900">🏖️ 蔚蓝海岸阳光摄影课</h3>
+            </div>
+            <span class="bg-teal-50 text-teal-700 text-xs px-2.5 py-1 rounded font-bold">Côte d'Azur</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <div>
+              <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-camera text-rose-500"></i> 极佳南法摄影点位清单
+              </h4>
+              <ul class="space-y-2 text-slate-600">
+                <li>📸 <b>尼斯城堡山：</b>下午 15:00~16:00 顺光，能将整片蔚蓝天使湾的翡翠弧线清晰拍摄下来。</li>
+                <li>📸 <b>中世纪山城埃兹：</b>在异域植物园山顶俯瞰蛇形悬崖公路和地中海豪华邮轮。</li>
+                <li>📸 <b>芒通老港红灯塔：</b>在夕阳落山时分，可拍到背景中一整排如积木般斑斓错落的意式彩色城墙。</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-car text-blue-600"></i> 蓝色高架铁路线 TER
+              </h4>
+              <p class="text-slate-600 leading-relaxed">
+                尼斯到摩纳哥及芒通的 TER 火车，被公认为法国景观价值最高的铁路线之一。列车贴着峭壁飞行，窗外全是无死角的地中海海景、奢华悬崖别墅。
+                <br><strong class="text-teal-600">乘车口诀：</strong>从尼斯出发去芒通，务必坐在<b>右侧</b>座位！
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= TAB: TRANSIT ================= -->
+      <section id="tab-transit" class="tab-content hidden space-y-8">
+        
+        <!-- Transit Table -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+          <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-plane-departure text-blue-600"></i> 大交通与换乘完美衔接手册
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200">
+                  <th class="p-3 text-slate-700 font-bold">出行日期</th>
+                  <th class="p-3 text-slate-700 font-bold">交通工具</th>
+                  <th class="p-3 text-slate-700 font-bold">起讫点 (始发→终到)</th>
+                  <th class="p-3 text-slate-700 font-bold">推荐班次/运营说明</th>
+                  <th class="p-3 text-slate-700 font-bold">订票官方渠道</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="p-3 font-medium">09月25日</td>
+                  <td class="p-3"><span class="bg-blue-100 text-blue-800 text-xs px-2 py-0.5 rounded font-semibold">✈️ 国际航空</span></td>
+                  <td class="p-3">北京 (PEK) → 巴黎 (CDG)</td>
+                  <td class="p-3">法国航空 <b>AF201</b> 直飞</td>
+                  <td class="p-3">Air France 官网</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium">09月29日</td>
+                  <td class="p-3"><span class="bg-orange-100 text-orange-800 text-xs px-2 py-0.5 rounded font-semibold">🚄 极速高铁</span></td>
+                  <td class="p-3">巴黎里昂火车站 → 阿维尼翁 TGV</td>
+                  <td class="p-3">法国国铁 <b>TGV InOui</b> 列车</td>
+                  <td class="p-3">SNCF Connect App</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium">09月30日</td>
+                  <td class="p-3"><span class="bg-green-100 text-green-800 text-xs px-2 py-0.5 rounded font-semibold">🚆 省际 TER</span></td>
+                  <td class="p-3">阿维尼翁 Centre → 马赛 St-Charles</td>
+                  <td class="p-3">TER 省际快车 (无需提前定座)</td>
+                  <td class="p-3">SNCF Connect App</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium">10月02日</td>
+                  <td class="p-3"><span class="bg-green-100 text-green-800 text-xs px-2 py-0.5 rounded font-semibold">🚆 黄金海岸线</span></td>
+                  <td class="p-3">马赛 St-Charles → 尼斯 Ville</td>
+                  <td class="p-3">TER 观光铁路线 (推荐右侧靠窗)</td>
+                  <td class="p-3">SNCF Connect App</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium">10月05日</td>
+                  <td class="p-3"><span class="bg-orange-100 text-orange-800 text-xs px-2 py-0.5 rounded font-semibold">🚄 极速高铁</span></td>
+                  <td class="p-3">尼斯 Ville → 巴黎里昂火车站</td>
+                  <td class="p-3">TGV 跨区长途快车 (车程约 5.5h)</td>
+                  <td class="p-3">SNCF Connect App</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Hotels Walkability Analysis -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+          <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-hotel text-blue-600"></i> 公寓式酒店定位与步行生活圈分析
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <!-- Hotel 1 -->
+            <div class="border border-slate-100 rounded-xl p-4 bg-slate-50/50 space-y-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h4 class="font-extrabold text-slate-900">🗼 巴黎 Citadines Saint-Germain</h4>
+                  <span class="text-xs text-slate-500">塞纳河畔公寓式酒店 · 地段绝佳</span>
+                </div>
+                <span class="bg-emerald-50 text-emerald-700 text-xs px-2 py-0.5 rounded font-bold">10/10 Walkability</span>
+              </div>
+              <ul class="space-y-1.5 text-slate-600 text-xs">
+                <li>🛒 <b>超市采购：</b>步行 4 分钟即有大型 Monoprix 超市，方便采买黄油奶酪自主做饭。</li>
+                <li>🚇 <b>公共交通：</b>步行 6 分钟到 RER B 线 Saint-Michel 站，直达戴高乐机场免去倒车折腾。</li>
+                <li>📍 <b>步行地标：</b>巴黎圣母院 8 分钟，莎士比亚书店 6 分钟，卢浮宫 12 分钟。</li>
+              </ul>
+            </div>
+
+            <!-- Hotel 2 -->
+            <div class="border border-slate-100 rounded-xl p-4 bg-slate-50/50 space-y-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h4 class="font-extrabold text-slate-900">🏰 阿维尼翁 Sainte-Marthe</h4>
+                  <span class="text-xs text-slate-500">古城步行圈精选公寓式酒店</span>
+                </div>
+                <span class="bg-emerald-50 text-emerald-700 text-xs px-2 py-0.5 rounded font-bold">9.2/10 Walkability</span>
+              </div>
+              <ul class="space-y-1.5 text-slate-600 text-xs">
+                <li>🛒 <b>超市采购：</b>步行 300 米有 Carrefour City 连锁超市，适合采买普罗旺斯当地新鲜食材。</li>
+                <li>🚇 <b>公共交通：</b>紧邻古城东门，距离 Avignon Centre 火车站步行 15 分钟，交通无缝接驳。</li>
+                <li>📍 <b>步行地标：</b>教皇宫与大广场 15 分钟，老城集市 10 分钟。</li>
+              </ul>
+            </div>
+
+            <!-- Hotel 3 -->
+            <div class="border border-slate-100 rounded-xl p-4 bg-slate-50/50 space-y-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h4 class="font-extrabold text-slate-900">⚓ 马赛 Citadines Prado Chanot</h4>
+                  <span class="text-xs text-slate-500">安全住宅区高端精选公寓</span>
+                </div>
+                <span class="bg-amber-50 text-amber-700 text-xs px-2 py-0.5 rounded font-bold">8.5/10 Walkability</span>
+              </div>
+              <ul class="space-y-1.5 text-slate-600 text-xs">
+                <li>🛡️ <b>安全考量：</b>刻意避开了治安较差的火车站或老港僻静深处，选择在马赛著名的南区富人住宅区，安全性极佳。</li>
+                <li>🚇 <b>公共交通：</b>步行 5 分钟到地铁 2 号线 Périer 站，12分钟直接通勤至老港和中央区。</li>
+              </ul>
+            </div>
+
+            <!-- Hotel 4 -->
+            <div class="border border-slate-100 rounded-xl p-4 bg-slate-50/50 space-y-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h4 class="font-extrabold text-slate-900">🏖️ 尼斯 Citadines Promenade</h4>
+                  <span class="text-xs text-slate-500">地中海滨大道豪华公寓</span>
+                </div>
+                <span class="bg-emerald-50 text-emerald-700 text-xs px-2 py-0.5 rounded font-bold">9.8/10 Walkability</span>
+              </div>
+              <ul class="space-y-1.5 text-slate-600 text-xs">
+                <li>🛒 <b>超市采购：</b>步行 5 分钟即有大型家乐福 Carrefour City，方便您在公寓内烹饪鲜美海鱼。</li>
+                <li>🚇 <b>公共交通：</b>门前有尼斯有轨电车 L2 线（可直达尼斯机场），步行 15 分钟到尼斯 Ville 主火车站。</li>
+                <li>📍 <b>步行地标：</b>下楼即是英国人散步大道与地中海海滩（2分钟）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- STICKY MOBILE BOTTOM NAV (No Print, only visible on Mobile) -->
+  <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 py-2 px-4 flex justify-around items-center md:hidden z-50 no-print" id="mobile-nav">
+    <button onclick="switchTab('dashboard')" class="flex flex-col items-center gap-0.5 text-blue-600 text-xs font-medium" id="mob-dashboard">
+      <i class="fa-solid fa-chart-pie text-lg"></i>
+      <span>总览</span>
+    </button>
+    <button onclick="switchTab('itinerary')" class="flex flex-col items-center gap-0.5 text-slate-400 text-xs font-medium" id="mob-itinerary">
+      <i class="fa-solid fa-calendar-check text-lg"></i>
+      <span>日程</span>
+    </button>
+    <button onclick="switchTab('spotlights')" class="flex flex-col items-center gap-0.5 text-slate-400 text-xs font-medium" id="mob-spotlights">
+      <i class="fa-solid fa-compass text-lg"></i>
+      <span>专题</span>
+    </button>
+    <button onclick="switchTab('transit')" class="flex flex-col items-center gap-0.5 text-slate-400 text-xs font-medium" id="mob-transit">
+      <i class="fa-solid fa-train-subway text-lg"></i>
+      <span>交通</span>
+    </button>
+  </div>
+
+  <!-- Custom elegant alert overlay (replace default alert) -->
+  <div id="custom-alert" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[9999] no-print">
+    <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4 shadow-xl border border-slate-100">
+      <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-blue-600"></i> 系统提示
+      </h3>
+      <p class="text-slate-600 text-sm mb-4" id="alert-message">提示内容...</p>
+      <button onclick="closeCustomAlert()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-xl transition-all text-sm">我知道了</button>
+    </div>
+  </div>
+
+  <script>
+    // Global Constants
+    const apiKey = ""; // The execution environment automatically supplies the key at runtime
+    let map = null;
+    let markersGroup = null;
+
+    // Default map configurations (France center)
+    const mapCenter = [46.2276, 2.2137];
+    const mapZoom = 5.5;
+
+    // Pre-defined Coordinates for Map Marker Connections
+    const routePoints = {
+      paris: { coords: [48.8566, 2.3522], title: "巴黎 (Citadines Saint-Germain)", desc: "D1-D4 & D11-D12 巴黎大本营" },
+      avignon: { coords: [43.9493, 4.8055], title: "阿维尼翁 (Apart'Hotel Sainte-Marthe)", desc: "D5 普罗旺斯古城中转站" },
+      marseille: { coords: [43.2965, 5.3698], title: "马赛 (Citadines Prado Chanot)", desc: "D6-D7 国家峡湾与风情老港" },
+      nice: { coords: [43.7102, 7.2620], title: "尼斯 (Citadines Promenade)", desc: "D8-D10 蓝色海岸大本营" },
+      eze: { coords: [43.7274, 7.3615], title: "悬崖山城埃兹 (Eze Village)", desc: "D10 最佳摄影多肉植物园" },
+      menton: { coords: [43.7749, 7.4975], title: "柠檬之乡芒通 (Menton)", desc: "D10 法意边境斑斓彩色小镇" },
+      monaco: { coords: [43.7384, 7.4246], title: "摩纳哥公国 (Monaco)", desc: "D9 奢华名流之国" }
+    };
+
+    // Initialize Functions on DOM Load
+    window.onload = function() {
+      initMap();
+      calculateBudget();
+      trackGlobalProgress();
+      
+      // Auto resize map on container visibility
+      setTimeout(() => {
+        if (map) map.invalidateSize();
+      }, 500);
+    };
+
+    // Initialize Leaflet Map
+    function initMap() {
+      try {
+        map = L.map('map', {
+          scrollWheelZoom: false
+        }).setView(mapCenter, mapZoom);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        markersGroup = L.featureGroup().addTo(map);
+
+        // Add markers for each path
+        for (let key in routePoints) {
+          const pt = routePoints[key];
+          const marker = L.marker(pt.coords).addTo(markersGroup);
+          marker.bindPopup(`
+            <div class="p-1">
+              <strong class="text-blue-600 block text-sm">${pt.title}</strong>
+              <p class="text-xs text-slate-500 mt-1">${pt.desc}</p>
+            </div>
+          `);
+        }
+
+        // Draw Polyline for the journey route
+        const lineCoords = [
+          routePoints.paris.coords,
+          routePoints.avignon.coords,
+          routePoints.marseille.coords,
+          routePoints.nice.coords,
+          routePoints.paris.coords
+        ];
+        L.polyline(lineCoords, {
+          color: '#2563EB',
+          weight: 3,
+          dashArray: '5, 10',
+          opacity: 0.8
+        }).addTo(map);
+
+      } catch (err) {
+        console.error("Map initialization failed", err);
+      }
+    }
+
+    // Map helpers
+    function focusMap(coords, zoom = 13, key = null) {
+      if (!map) return;
+      map.setView(coords, zoom);
+      if (key && routePoints[key]) {
+        // Find corresponding marker and open popup
+        markersGroup.eachLayer(function(layer) {
+          if (layer.getLatLng().lat === coords[0] && layer.getLatLng().lng === coords[1]) {
+            layer.openPopup();
+          }
+        });
+      }
+    }
+
+    function resetMapView() {
+      if (!map || !markersGroup) return;
+      map.setView(mapCenter, mapZoom);
+    }
+
+    // Sidebar & Bottom Nav switcher
+    function switchTab(tabId) {
+      // Hide all contents
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      // Show selected tab
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      // Update Desktop Nav Active States
+      document.querySelectorAll('#desktop-nav button').forEach(btn => {
+        btn.classList.remove('text-blue-600', 'bg-blue-50/80');
+        btn.classList.add('text-slate-600', 'hover:bg-slate-50');
+      });
+      const activeDesktopBtn = document.getElementById('nav-' + tabId);
+      if (activeDesktopBtn) {
+        activeDesktopBtn.classList.remove('text-slate-600', 'hover:bg-slate-50');
+        activeDesktopBtn.classList.add('text-blue-600', 'bg-blue-50/80');
+      }
+
+      // Update Mobile Nav Active States
+      document.querySelectorAll('#mobile-nav button').forEach(btn => {
+        btn.classList.remove('text-blue-600');
+        btn.classList.add('text-slate-400');
+      });
+      const activeMobileBtn = document.getElementById('mob-' + tabId);
+      if (activeMobileBtn) {
+        activeMobileBtn.classList.remove('text-slate-400');
+        activeMobileBtn.classList.add('text-blue-600');
+      }
+
+      // Trigger map resize check on dashboard toggle
+      if (tabId === 'dashboard' && map) {
+        setTimeout(() => {
+          map.invalidateSize();
+        }, 100);
+      }
+
+      // Track progress
+      trackGlobalProgress();
+    }
+
+    // Toggle day summaries in Itinerary Tab
+    function toggleAllDetails(isOpen) {
+      document.querySelectorAll('#daily-itinerary-container details').forEach(details => {
+        details.open = isOpen;
+      });
+    }
+
+    // Interactive Budget Calculation Engine
+    function calculateBudget() {
+      const flightVal = parseInt(document.getElementById('input-flight').value);
+      const hotelVal = parseInt(document.getElementById('input-hotel').value);
+      const trainVal = parseInt(document.getElementById('input-train').value);
+      const foodVal = parseInt(document.getElementById('input-food').value);
+
+      // Labels update
+      document.getElementById('val-flight').innerText = `¥${flightVal.toLocaleString()}`;
+      document.getElementById('val-hotel').innerText = `€${hotelVal.toLocaleString()}`;
+      document.getElementById('val-train').innerText = `€${trainVal.toLocaleString()}`;
+      document.getElementById('val-food').innerText = `€${foodVal.toLocaleString()}`;
+
+      // Currency logic (1 EUR = 7.85 CNY)
+      const eurToCny = 7.85;
+      const daysCount = 12;
+      const peopleCount = 2;
+
+      // Base: Double Flight (CNY) + Double Hotel (EUR to CNY) + Double Train (EUR to CNY) + Food per day/per person (EUR to CNY)
+      const totalEUR = hotelVal + trainVal + (foodVal * daysCount * peopleCount);
+      const totalCNY = flightVal + (totalEUR * eurToCny);
+
+      document.getElementById('total-budget-cny').innerText = `¥${Math.round(totalCNY).toLocaleString()}`;
+      document.getElementById('total-budget-eur').innerText = `折合约 €${Math.round(totalCNY / eurToCny).toLocaleString()}`;
+      document.getElementById('avg-daily').innerText = `¥${Math.round(totalCNY / daysCount).toLocaleString()}`;
+    }
+
+    function resetBudget() {
+      document.getElementById('input-flight').value = 12000;
+      document.getElementById('input-hotel').value = 1500;
+      document.getElementById('input-train').value = 350;
+      document.getElementById('input-food').value = 80;
+      calculateBudget();
+    }
+
+    // Global Manual Progress Tracker Checklist Logic
+    function trackGlobalProgress() {
+      // Collect all inputs/checkboxes inside app
+      const checkableElements = document.querySelectorAll('input[type="checkbox"]');
+      let checkedCount = 0;
+      
+      checkableElements.forEach(el => {
+        if (el.checked) checkedCount++;
+      });
+
+      const totalNum = checkableElements.length || 1;
+      const percentage = Math.round((checkedCount / totalNum) * 100);
+
+      // Update DOM Indicators
+      document.getElementById('progress-percent').innerText = `${percentage}%`;
+      document.getElementById('progress-bar').style.width = `${percentage}%`;
+    }
+
+    // Toggle theme simple wrapper
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle('bg-slate-900');
+      document.body.classList.toggle('text-white');
+      
+      const themeIcon = document.getElementById('theme-icon');
+      if (isDark) {
+        themeIcon.className = "fa-solid fa-sun text-yellow-500";
+        document.body.classList.remove('bg-slate-50');
+        // Simple dark overlay style for card components
+        document.querySelectorAll('.bg-white').forEach(el => {
+          el.style.backgroundColor = '#1E293B';
+          el.style.borderColor = '#334155';
+          el.classList.add('text-slate-100');
+        });
+      } else {
+        themeIcon.className = "fa-solid fa-moon";
+        document.body.classList.add('bg-slate-50');
+        document.querySelectorAll('.bg-white').forEach(el => {
+          el.style.backgroundColor = '#ffffff';
+          el.style.borderColor = '#f1f5f9';
+          el.classList.remove('text-slate-100');
+        });
+      }
+    }
+
+    // Custom elegant modal replacements
+    function showCustomAlert(msg) {
+      document.getElementById('alert-message').innerText = msg;
+      const modal = document.getElementById('custom-alert');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomAlert() {
+      const modal = document.getElementById('custom-alert');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ================= GEMINI API & CHAT INTEGRATION =================
+    // Implement recommended exponential backoff retry mechanism (max 5 times)
+    async function fetchWithRetry(url, options, retries = 5, delay = 1000) {
+      try {
+        const response = await fetch(url, options);
+        if (!response.ok) {
+          throw new Error(`API returned HTTP status ${response.status}`);
+        }
+        return await response.json();
+      } catch (error) {
+        if (retries > 0) {
+          await new Promise(res => setTimeout(res, delay));
+          return fetchWithRetry(url, options, retries - 1, delay * 2);
+        } else {
+          throw error;
+        }
+      }
+    }
+
+    function useSuggestedQuery(queryText) {
+      document.getElementById('chat-input').value = queryText;
+      askGemini();
+    }
+
+    async function askGemini() {
+      const chatInput = document.getElementById('chat-input');
+      const query = chatInput.value.trim();
+      if (!query) return;
+
+      // Render user question
+      const chatBox = document.getElementById('chat-box');
+      chatBox.innerHTML += `
+        <div class="flex gap-2 justify-end">
+          <div class="bg-blue-600 text-white px-3 py-2 rounded-lg max-w-[85%]">
+            ${query}
+          </div>
+          <span class="text-lg">🧭</span>
+        </div>
+      `;
+      chatInput.value = "";
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      // Render typing placeholder
+      const tempId = "typing-msg-" + Date.now();
+      chatBox.innerHTML += `
+        <div class="flex gap-2" id="${tempId}">
+          <span class="text-lg">🤖</span>
+          <div class="bg-white px-3 py-2 rounded-lg shadow-xs border border-slate-100 text-slate-400 italic">
+            Gemini 正在撰写法国旅行锦囊...
+          </div>
+        </div>
+      `;
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      // Prepare Gemini API Request
+      const systemInstruction = `你是一位精通法兰西文化、美食、轨道交通（巴黎地铁/TGV/TER）和安全防御的本地向导。用户即将于2026年9月25日至10月6日首访法国。旅行跨越：北京、巴黎、阿维尼翁、马赛、尼斯。请给予地道、实用、防坑防小偷的专业建议。用简短、有感染力的中文段落回复。`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: query }] }],
+        systemInstruction: { parts: [{ text: systemInstruction }] }
+      };
+
+      try {
+        const result = await fetchWithRetry(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        // Clean placeholder
+        const tempMsg = document.getElementById(tempId);
+        if (tempMsg) tempMsg.remove();
+
+        const answer = result.candidates?.[0]?.content?.parts?.[0]?.text || "抱歉，法国AI管家在思索时不小心走神了。请再试一次！";
+        
+        // Render rich response with elegant formatting
+        chatBox.innerHTML += `
+          <div class="flex gap-2">
+            <span class="text-lg">🤖</span>
+            <div class="bg-white px-3 py-2 rounded-lg shadow-xs border border-slate-100 text-slate-800 leading-relaxed max-w-[85%]">
+              ${answer.replace(/\n/g, '<br>')}
+            </div>
+          </div>
+        `;
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+      } catch (error) {
+        console.error("Gemini Assistant Failure:", error);
+        const tempMsg = document.getElementById(tempId);
+        if (tempMsg) tempMsg.remove();
+
+        chatBox.innerHTML += `
+          <div class="flex gap-2">
+            <span class="text-lg">🤖</span>
+            <div class="bg-red-50 text-red-700 px-3 py-2 rounded-lg border border-red-200 text-xs">
+              连接地中海AI基站失败，可能是网络延迟或环境限制。请尝试重新提问，或参考我们详尽的手册指南！
+            </div>
+          </div>
+        `;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+    }
+  </script>
+</body>
+</html>
